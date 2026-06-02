@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barkada Kontra Bisyo - Malacampa National High School</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            darkred: '#9b0504',
+                            orange: '#b43c13',
+                            darkBg: '#120202',      /* Premium dark background */
+                            darkCard: '#1d0404',    /* Card backgrounds */
+                            creamText: '#f3eae8',   /* Light body text */
+                            goldAccent: '#ffb703',  /* Highlights */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Space Grotesk"', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #120202;
+            color: #f3eae8;
+            overflow: hidden; /* Lock scroll during intro */
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120202;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9b0504;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b43c13;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1d0404 0%, #120202 100%);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(180, 60, 19, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-brand-darkBg text-brand-creamText antialiased">
+
+    <!-- Splash Screen Intro -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0d0101] text-white transition-all duration-1000 ease-in-out">
+        <div class="absolute inset-0 bg-radial opacity-15 pointer-events-none" style="background: radial-gradient(circle, #b43c13 0%, transparent 70%);"></div>
+        
+        <div class="relative flex flex-col items-center max-w-lg p-6 text-center z-10">
+            <!-- Glowing Circle with Official Logo -->
+            <div class="relative w-64 h-64 md:w-80 md:h-80 mb-8 rounded-full overflow-hidden border-4 border-brand-orange bg-[#120202] flex items-center justify-center shadow-[0_0_50px_rgba(155,5,4,0.6)] animate-pulse-slow">
+                <img src="C:\Users\Arkyn\Downloads\bkb web\11598.jpeg" alt="Barkada Kontra Bisyo Logo" class="w-full h-full object-cover">
+            </div>
+            
+            <h1 class="font-heading text-2xl md:text-3xl font-extrabold tracking-wide uppercase text-brand-orange mb-1">
+                Barkada Kontra Bisyo
+            </h1>
+            <p class="text-xs text-brand-goldAccent tracking-widest uppercase mb-1 font-bold">
+                Malacampa National High School
+            </p>
+            <p class="text-sm text-gray-400 italic mb-6 font-medium">
+                #SamaSamaKontraBisyo
+            </p>
+            
+            <!-- Progress indicator bar -->
+            <div class="w-48 h-1.5 bg-gray-900 rounded-full overflow-hidden relative border border-white/5">
+                <div id="progress-bar" class="absolute top-0 left-0 h-full bg-gradient-to-r from-brand-darkred to-brand-orange rounded-full transition-all duration-2500 ease-out" style="width: 0%"></div>
+            </div>
+            <p class="text-[10px] text-gray-500 mt-2 font-mono uppercase tracking-wider">Loading Interface...</p>
+        </div>
+    </div>
+
+    <!-- Main Website Container -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000 ease-in-out">
+        
+        <!-- Navigation Bar -->
+        <nav class="sticky top-0 z-40 bg-brand-darkBg/95 backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex items-center space-x-3">
+                        <img src="C:\Users\Arkyn\Downloads\bkb web\11598.jpeg" alt="BKB Mini Logo" class="w-12 h-12 rounded-full border border-brand-orange shadow-md">
+                        <div>
+                            <span class="font-heading font-extrabold text-lg tracking-tight block text-white leading-none">BKB MALACAMPA</span>
+                            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block">Barkada Kontra Bisyo</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Only Tagline #SamaSamaKontraBisyo is featured on the top navigation bar -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#about" class="text-sm font-semibold text-gray-300 hover:text-brand-orange transition-colors">About Us</a>
+                        <a href="#pillars" class="text-sm font-semibold text-gray-300 hover:text-brand-orange transition-colors">Our Pillars</a>
+                        <a href="#officers" class="text-sm font-semibold text-gray-300 hover:text-brand-orange transition-colors">Officers</a>
+                        <span class="text-brand-goldAccent text-sm font-extrabold font-mono tracking-widest bg-brand-orange/10 px-3 py-1 rounded-full border border-brand-orange/20">#SamaSamaKontraBisyo</span>
+                        <a href="#register" class="inline-flex items-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-brand-darkred hover:bg-brand-orange transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(180,60,19,0.5)]">
+                            <i class="fa-solid fa-user-plus mr-2"></i> Join Drive
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Hamburger -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="text-gray-300 hover:text-brand-orange focus:outline-none p-2 rounded-md">
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden bg-brand-darkCard border-t border-white/5 px-4 pt-2 pb-6 space-y-3 shadow-inner">
+                <div class="py-2 text-brand-goldAccent text-xs font-bold font-mono tracking-widest text-center border-b border-white/5">
+                    #SamaSamaKontraBisyo
+                </div>
+                <a href="#about" class="block py-2 text-base font-semibold text-gray-200 hover:text-brand-orange transition-colors">About Us</a>
+                <a href="#pillars" class="block py-2 text-base font-semibold text-gray-200 hover:text-brand-orange transition-colors">Our Pillars</a>
+                <a href="#officers" class="block py-2 text-base font-semibold text-gray-200 hover:text-brand-orange transition-colors">Officers</a>
+                <a href="#register" class="block py-3 px-4 rounded-xl text-center text-base font-bold text-white bg-brand-darkred hover:bg-brand-orange transition-all shadow-md">
+                    <i class="fa-solid fa-user-plus mr-2"></i> Join Drive
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header id="hero" class="relative overflow-hidden hero-gradient text-white py-12 md:py-24 border-b border-white/5">
+            <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="absolute right-0 bottom-0 top-0 w-1/3 opacity-5 bg-no-repeat bg-right bg-contain pointer-events-none" style="background-image: url('11598.jpg'); filter: brightness(0.8);"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-brand-orange/15 backdrop-blur-md px-4 py-1.5 rounded-full border border-brand-orange/30 text-xs sm:text-sm font-semibold text-brand-goldAccent shadow-inner">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                            #SamaSamaKontraBisyo
+                        </div>
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                            Lead Healthy, <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-goldAccent text-glow">Drug-Free,</span> <br>
+                            and Productive Lives.
+                        </h1>
+                        <p class="text-sm sm:text-base text-gray-400 font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Welcome to the official portal of Barkada Kontra Bisyo (BKB) of Malacampa National High School. Together, let us empower youth to lead a life free of destructive vices.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#register" class="w-full sm:w-auto px-8 py-4 bg-brand-darkred hover:bg-brand-orange text-white text-base font-bold rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(155,5,4,0.4)]">
+                                <i class="fa-solid fa-rocket"></i> Register Online Now
+                            </a>
+                            <a href="#about" class="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                                Discover More <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative group">
+                            <!-- Glow decoration -->
+                            <div class="absolute -inset-2 bg-gradient-to-r from-brand-orange via-brand-darkred to-brand-goldAccent rounded-full blur-xl opacity-60 group-hover:opacity-100 transition duration-1000 animate-pulse-slow"></div>
+                            
+                            <!-- Frame displaying user's original image -->
+                            <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden bg-brand-darkBg border-4 border-brand-orange/60 flex items-center justify-center shadow-2xl transition-all duration-500 transform group-hover:scale-[1.02]">
+                                <img src="C:\Users\Arkyn\Downloads\bkb web\11598.jpeg" alt="Barkada Kontra Bisyo Logo" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- About Us & Core Original Statement -->
+        <section id="about" class="py-20 bg-brand-darkBg relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Strictly Provided Opening Statement Banner Card -->
+                <div class="bg-brand-darkCard rounded-3xl p-8 md:p-12 shadow-2xl border border-white/5 relative overflow-hidden mb-16">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-brand-darkred to-brand-orange"></div>
+                    <div class="absolute right-0 top-0 -mt-6 -mr-6 w-32 h-32 bg-brand-orange/10 rounded-full blur-2xl"></div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-4">
+                            <span class="text-xs font-bold text-brand-orange uppercase tracking-widest block mb-2">FOUNDATIONAL STATEMENT</span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                                Program History
+                            </h2>
+                            <div class="w-16 h-1 bg-brand-orange mt-3 rounded-full"></div>
+                        </div>
+                        
+                        <div class="lg:col-span-8">
+                            <!-- EXACT USER PROVIDED STATEMENT IN ENGLISH -->
+                            <blockquote class="text-base sm:text-lg text-gray-300 leading-relaxed font-normal">
+                                "According to the Dangerous Drugs Board, the Barkada Kontra Droga (BKD) Program, now known as <span class="font-bold text-brand-orange underline decoration-brand-darkred">Barkada Kontra Bisyo (BKB)</span>, was conceptualized in 2004 and officially institutionalized in 2007 through Board Regulation No. 5, Series of 2007. The program's overarching goal is to promote people empowerment by encouraging individuals to lead healthy, drug-free, and productive lives. BKB aims to empower individuals to take an active role within their peer groups by promoting a healthy, drug-free lifestyle through participation in positive and meaningful activities."
+                            </blockquote>
+                            <div class="mt-6 flex flex-wrap items-center gap-4 text-xs font-semibold text-gray-400 bg-brand-darkBg p-3 rounded-xl border border-white/5">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-landmark text-brand-orange"></i> Dangerous Drugs Board</span>
+                                <span class="hidden sm:inline text-gray-700">•</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-brand-orange"></i> Institutionalized in 2007</span>
+                                <span class="hidden sm:inline text-gray-700">•</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-users text-brand-orange"></i> Malacampa Chapter</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BKB Pillars - Now in ALL English as requested -->
+                <div id="pillars" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Peer Empowerment -->
+                    <div class="bg-brand-darkCard p-8 rounded-2xl shadow-lg border border-white/5 hover:border-brand-orange/30 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-brand-darkred/20 flex items-center justify-center text-brand-orange text-2xl mb-6 border border-brand-darkred/30">
+                                <i class="fa-solid fa-hands-holding-child"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-3">Peer Empowerment</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Empowering individuals to step up and perform active leadership roles within their peer groups to promote a completely healthy, vice-free lifestyle.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 text-xs font-bold text-brand-orange uppercase tracking-wider">
+                            Pillar One
+                        </div>
+                    </div>
+
+                    <!-- Healthy Lifestyles -->
+                    <div class="bg-brand-darkCard p-8 rounded-2xl shadow-lg border border-white/5 hover:border-brand-orange/30 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-brand-orange/20 flex items-center justify-center text-brand-orange text-2xl mb-6 border border-brand-orange/30">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-3">Healthy Lifestyles</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Encouraging young citizens to champion positive values, wellness, active academic participation, and sports over harmful substances.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 text-xs font-bold text-brand-orange uppercase tracking-wider">
+                            Pillar Two
+                        </div>
+                    </div>
+
+                    <!-- Meaningful Activities -->
+                    <div class="bg-brand-darkCard p-8 rounded-2xl shadow-lg border border-white/5 hover:border-brand-orange/30 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-yellow-500/20 flex items-center justify-center text-brand-goldAccent text-2xl mb-6 border border-yellow-500/30">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-3">Meaningful Activities</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Generating high-impact and engaging activities, student-led forums, creative assemblies, and community outreach programs within our campus.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 text-xs font-bold text-brand-orange uppercase tracking-wider">
+                            Pillar Three
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BKB Officers & Representatives (English Positions & Grade levels) -->
+        <section id="officers" class="py-20 bg-brand-darkBg border-t border-white/5 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold text-brand-orange uppercase tracking-widest bg-brand-orange/10 px-4 py-1.5 rounded-full inline-block mb-3 border border-brand-orange/20">
+                        OFFICER DIRECTORY
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight animate-pulse-slow">
+                        BKB Officers & Representatives S.Y. 2026-2027
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-2">
+                        Meet the leadership driving positive youth action at Malacampa National High School.
+                    </p>
+                    <div class="w-24 h-1 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- President & VP Executive Grid (Full English positions) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    
+                    <!-- PRESIDENT Profile -->
+                    <div class="relative bg-gradient-to-br from-brand-darkred to-[#2b0000] p-0.5 rounded-2xl shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                        <div class="bg-brand-darkCard p-6 sm:p-8 rounded-[14px] h-full flex flex-col sm:flex-row items-center gap-6">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-brand-darkred/25 border border-brand-orange/40 flex flex-col items-center justify-center text-brand-orange relative overflow-hidden shrink-0">
+                                <i class="fa-solid fa-crown text-3xl text-brand-goldAccent mb-1"></i>
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-white">PRESIDENT</span>
+                                <div class="absolute bottom-0 inset-x-0 h-1 bg-brand-orange"></div>
+                            </div>
+                            
+                            <div class="text-center sm:text-left">
+                                <span class="inline-block px-3 py-0.5 bg-brand-darkred text-white text-[10px] font-bold uppercase tracking-wider rounded-full mb-2 border border-brand-orange/30">PRESIDENT</span>
+                                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-white leading-snug uppercase tracking-wide">
+                                    FLOR JEFFERSON A. BELTRAN
+                                </h3>
+                                <p class="text-xs sm:text-sm text-brand-goldAccent font-semibold mt-1">GRADE 11</p>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                    Provides administrative oversight, project strategy, and represents the BKB organization in school assemblies.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VICE PRESIDENT Profile -->
+                    <div class="relative bg-gradient-to-br from-brand-orange to-[#2a0c02] p-0.5 rounded-2xl shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                        <div class="bg-brand-darkCard p-6 sm:p-8 rounded-[14px] h-full flex flex-col sm:flex-row items-center gap-6">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-brand-orange/20 border border-brand-orange/40 flex flex-col items-center justify-center text-brand-orange relative overflow-hidden shrink-0">
+                                <i class="fa-solid fa-shield-halved text-3xl text-brand-goldAccent mb-1"></i>
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-white">VICE PRES</span>
+                                <div class="absolute bottom-0 inset-x-0 h-1 bg-brand-orange"></div>
+                            </div>
+                            
+                            <div class="text-center sm:text-left">
+                                <span class="inline-block px-3 py-0.5 bg-brand-orange text-white text-[10px] font-bold uppercase tracking-wider rounded-full mb-2 border border-brand-orange/30">VICE PRESIDENT</span>
+                                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-white leading-snug uppercase tracking-wide">
+                                    SEAN ARKYN BENJ L. FELIX
+                                </h3>
+                                <p class="text-xs sm:text-sm text-brand-goldAccent font-semibold mt-1">GRADE 11</p>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                    Collaborates on program creation, coordinates with committees, and executes BKB campaigns.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Core Officers Grid (Full English) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-16">
+                    
+                    <!-- SECRETARY -->
+                    <div class="bg-brand-darkCard p-6 rounded-xl border border-white/5 hover:border-brand-orange/30 transition-all duration-300 text-center flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-brand-darkred/20 text-brand-orange flex items-center justify-center mx-auto mb-4 text-lg border border-brand-darkred/30">
+                                <i class="fa-solid fa-signature"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold text-brand-goldAccent uppercase tracking-wider block mb-1">SECRETARY</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm leading-tight uppercase mb-1">
+                                PRINCESS JAMILAH M. CASTRO
+                            </h4>
+                        </div>
+                        <p class="text-[11px] font-semibold text-gray-400 mt-3 bg-brand-darkBg py-1 px-2 rounded-md border border-white/5">GRADE 11</p>
+                    </div>
+
+                    <!-- TREASURER -->
+                    <div class="bg-brand-darkCard p-6 rounded-xl border border-white/5 hover:border-brand-orange/30 transition-all duration-300 text-center flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-brand-darkred/20 text-brand-orange flex items-center justify-center mx-auto mb-4 text-lg border border-brand-darkred/30">
+                                <i class="fa-solid fa-coins"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold text-brand-goldAccent uppercase tracking-wider block mb-1">TREASURER</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm leading-tight uppercase mb-1">
+                                MARIA BETTINA SHELEV C. DOCTOR
+                            </h4>
+                        </div>
+                        <p class="text-[11px] font-semibold text-gray-400 mt-3 bg-brand-darkBg py-1 px-2 rounded-md border border-white/5">GRADE 10</p>
+                    </div>
+
+                    <!-- AUDITOR -->
+                    <div class="bg-brand-darkCard p-6 rounded-xl border border-white/5 hover:border-brand-orange/30 transition-all duration-300 text-center flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-brand-darkred/20 text-brand-orange flex items-center justify-center mx-auto mb-4 text-lg border border-brand-darkred/30">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold text-brand-goldAccent uppercase tracking-wider block mb-1">AUDITOR</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm leading-tight uppercase mb-1">
+                                LUXIA JULIEN D. REGUINE
+                            </h4>
+                        </div>
+                        <p class="text-[11px] font-semibold text-gray-400 mt-3 bg-brand-darkBg py-1 px-2 rounded-md border border-white/5">GRADE 9</p>
+                    </div>
+
+                    <!-- PIO -->
+                    <div class="bg-brand-darkCard p-6 rounded-xl border border-white/5 hover:border-brand-orange/30 transition-all duration-300 text-center flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-brand-darkred/20 text-brand-orange flex items-center justify-center mx-auto mb-4 text-lg border border-brand-darkred/30">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold text-brand-goldAccent uppercase tracking-wider block mb-1">PIO</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm leading-tight uppercase mb-1">
+                                KRIS NOELLE S. CANUELA
+                            </h4>
+                        </div>
+                        <p class="text-[11px] font-semibold text-gray-400 mt-3 bg-brand-darkBg py-1 px-2 rounded-md border border-white/5">GRADE 12</p>
+                    </div>
+
+                    <!-- PO -->
+                    <div class="bg-brand-darkCard p-6 rounded-xl border border-white/5 hover:border-brand-orange/30 transition-all duration-300 text-center flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-brand-darkred/20 text-brand-orange flex items-center justify-center mx-auto mb-4 text-lg border border-brand-darkred/30">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold text-brand-goldAccent uppercase tracking-wider block mb-1">PO</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm leading-tight uppercase mb-1">
+                                LEE ANDREI A. DOCTOR
+                            </h4>
+                        </div>
+                        <p class="text-[11px] font-semibold text-gray-400 mt-3 bg-brand-darkBg py-1 px-2 rounded-md border border-white/5">GRADE 9</p>
+                    </div>
+
+                </div>
+
+                <!-- Grade Representatives (S.Y. Text Completely Removed as instructed) -->
+                <div class="bg-brand-darkCard rounded-2xl p-6 sm:p-8 border border-white/5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-2.5 h-6 rounded-full bg-brand-orange"></div>
+                        <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">Grade Representatives</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                        
+                        <!-- 12 REPRESENTATIVE -->
+                        <div class="bg-brand-darkBg p-5 rounded-xl border border-white/5 text-center hover:border-brand-orange/30 transition-all">
+                            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block mb-1">12 Representative</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm uppercase mb-2">DAPHNE JANE AGUSTIN</h4>
+                            <div class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-goldAccent px-2.5 py-0.5 bg-brand-orange/10 rounded-full border border-brand-orange/20">
+                                <i class="fa-solid fa-graduation-cap"></i> Grade 12
+                            </div>
+                        </div>
+
+                        <!-- 11 REPRESENTATIVE -->
+                        <div class="bg-brand-darkBg p-5 rounded-xl border border-white/5 text-center hover:border-brand-orange/30 transition-all">
+                            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block mb-1">11 Representative</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm uppercase mb-2">PRECY JHING I. TANGONAN</h4>
+                            <div class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-goldAccent px-2.5 py-0.5 bg-brand-orange/10 rounded-full border border-brand-orange/20">
+                                <i class="fa-solid fa-graduation-cap"></i> Grade 11
+                            </div>
+                        </div>
+
+                        <!-- 10 REPRESENTATIVE -->
+                        <div class="bg-brand-darkBg p-5 rounded-xl border border-white/5 text-center hover:border-brand-orange/30 transition-all">
+                            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block mb-1">10 Representative</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm uppercase mb-2">JELAIZA MAE PASCUAL</h4>
+                            <div class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-goldAccent px-2.5 py-0.5 bg-brand-orange/10 rounded-full border border-brand-orange/20">
+                                <i class="fa-solid fa-graduation-cap"></i> Grade 10
+                            </div>
+                        </div>
+
+                        <!-- 9 REPRESENTATIVE -->
+                        <div class="bg-brand-darkBg p-5 rounded-xl border border-white/5 text-center hover:border-brand-orange/30 transition-all">
+                            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block mb-1">9 Representative</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm uppercase mb-2">JOHN LOUIGIE POQUIZ</h4>
+                            <div class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-goldAccent px-2.5 py-0.5 bg-brand-orange/10 rounded-full border border-brand-orange/20">
+                                <i class="fa-solid fa-graduation-cap"></i> Grade 9
+                            </div>
+                        </div>
+
+                        <!-- 8 REPRESENTATIVE -->
+                        <div class="bg-brand-darkBg p-5 rounded-xl border border-white/5 text-center hover:border-brand-orange/30 transition-all">
+                            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider block mb-1">8 Representative</span>
+                            <h4 class="font-heading font-extrabold text-white text-sm uppercase mb-2">JOHN ANGELO L. DUMLAO</h4>
+                            <div class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-goldAccent px-2.5 py-0.5 bg-brand-orange/10 rounded-full border border-brand-orange/20">
+                                <i class="fa-solid fa-graduation-cap"></i> Grade 8
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Kabataan Kontra Bisyo Membership Drive Registration (All English Layout) -->
+        <section id="register" class="py-20 bg-brand-darkBg relative border-t border-white/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="bg-brand-darkCard rounded-3xl shadow-2xl overflow-hidden border border-white/5">
+                    <div class="bg-gradient-to-r from-brand-darkred to-brand-orange p-8 text-white relative">
+                        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 16px 16px;"></div>
+                        <div class="relative z-10 text-center md:text-left">
+                            <span class="inline-block bg-white/10 backdrop-blur-md text-brand-goldAccent text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 border border-white/10">
+                                MEMBERSHIP DRIVE
+                            </span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold">Kabataan Kontra Bisyo</h2>
+                            <p class="text-sm text-gray-200 mt-2">
+                                Register below to become an active member of Barkada Kontra Bisyo Malacampa National High School.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- All English Membership Registration Form -->
+                    <form id="membership-form" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-10 space-y-6">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Full Name -->
+                            <div>
+                                <label for="fullname" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">
+                                    Full Name <span class="text-brand-orange">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="fullname" required placeholder="John Dela Cruz"
+                                        class="w-full pl-10 pr-4 py-3 bg-brand-darkBg border border-white/10 rounded-xl text-sm text-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-600">
+                                </div>
+                            </div>
+
+                            <!-- Grade Level & Section -->
+                            <div>
+                                <label for="gradelevel" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">
+                                    Grade Level & Section <span class="text-brand-orange">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </span>
+                                    <input type="text" id="gradelevel" required placeholder="Grade 11 - Integrity"
+                                        class="w-full pl-10 pr-4 py-3 bg-brand-darkBg border border-white/10 rounded-xl text-sm text-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-600">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">
+                                    Email Address <span class="text-brand-orange">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <input type="email" id="email" required placeholder="john@gmail.com"
+                                        class="w-full pl-10 pr-4 py-3 bg-brand-darkBg border border-white/10 rounded-xl text-sm text-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-600">
+                                </div>
+                            </div>
+
+                            <!-- Contact Number -->
+                            <div>
+                                <label for="contact" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">
+                                    Contact Number <span class="text-brand-orange">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <input type="text" id="contact" required placeholder="09123456789"
+                                        class="w-full pl-10 pr-4 py-3 bg-brand-darkBg border border-white/10 rounded-xl text-sm text-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all placeholder:text-gray-600">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advocacy Reason -->
+                        <div>
+                            <label for="advocacy_statement" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">
+                                Why do you want to join Barkada Kontra Bisyo? <span class="text-brand-orange">*</span>
+                            </label>
+                            <textarea id="advocacy_statement" required rows="3" placeholder="Share your thoughts on how you want to promote a healthy and drug-free lifestyle within the school community..."
+                                class="w-full p-4 bg-brand-darkBg border border-white/10 rounded-xl text-sm text-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition-all resize-none placeholder:text-gray-600"></textarea>
+                        </div>
+
+                        <!-- Slogan Pledging Checkbox -->
+                        <div class="flex items-start">
+                            <div class="flex items-center h-5">
+                                <input id="consent" required type="checkbox" class="w-4.5 h-4.5 text-brand-orange border-white/10 bg-brand-darkBg rounded focus:ring-brand-orange">
+                            </div>
+                            <div class="ml-3 text-xs">
+                                <label for="consent" class="font-semibold text-gray-400">
+                                    I pledge to support the advocacy tagline <span class="text-brand-goldAccent font-bold">#SamaSamaKontraBisyo</span> and participate actively in Barkada Kontra Bisyo programs at Malacampa National High School.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submission Destination Box -->
+                        <div class="p-3 bg-brand-orange/10 border border-brand-orange/20 rounded-xl flex items-center gap-2 text-xs text-brand-goldAccent font-semibold">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Your submission will be routed directly to: <strong>malacampanhs.bkb@gmail.com</strong></span>
+                        </div>
+
+                        <!-- Submit CTA -->
+                        <div>
+                            <button type="submit" class="w-full py-4 bg-brand-darkred hover:bg-brand-orange text-white text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-[0_0_20px_rgba(180,60,19,0.5)] transform active:scale-[0.98]">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Membership Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-[#0b0101] text-gray-400 py-16 border-t-4 border-brand-orange">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+                    
+                    <!-- BKB Branding Info -->
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <img src="C:\Users\Arkyn\Downloads\bkb web\11598.jpeg" alt="BKB Logo Footer" class="w-14 h-14 rounded-full border border-brand-orange shadow-md">
+                            <div>
+                                <span class="font-heading font-extrabold text-lg text-white block leading-none">BKB MALACAMPA</span>
+                                <span class="text-xs text-brand-orange block uppercase tracking-wider">Barkada Kontra Bisyo</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
+                            Empowering the youth of Malacampa National High School to lead healthy, drug-free, and productive lives.
+                        </p>
+                        <!-- Footer tagline -->
+                        <div class="inline-block bg-brand-orange/10 text-brand-goldAccent border border-brand-orange/20 text-xs font-bold px-3 py-1.5 rounded-md font-mono">
+                            #SamaSamaKontraBisyo
+                        </div>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <div class="md:col-span-3 space-y-3">
+                        <h4 class="text-sm font-bold text-white uppercase tracking-widest border-l-2 border-brand-orange pl-2">Links</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#about" class="hover:text-white transition-colors">About BKB</a></li>
+                            <li><a href="#pillars" class="hover:text-white transition-colors">Our Pillars</a></li>
+                            <li><a href="#officers" class="hover:text-white transition-colors">Our Officers</a></li>
+                            <li><a href="#register" class="hover:text-white transition-colors">Membership Drive</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact & Social media reachout -->
+                    <div class="md:col-span-4 space-y-4">
+                        <h4 class="text-sm font-bold text-white uppercase tracking-widest border-l-2 border-brand-orange pl-2">Reach Out</h4>
+                        <p class="text-xs text-gray-400">Connect with us directly on our email client or through official Facebook channels.</p>
+                        
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <a href="mailto:malacampanhs.bkb@gmail.com" class="flex items-center gap-3 hover:text-white transition-colors">
+                                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-brand-orange border border-white/5">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                <span>malacampanhs.bkb@gmail.com</span>
+                            </a>
+                            <!-- Official facebook address provided in instructions -->
+                            <a href="https://www.facebook.com/share/1CyWN9c7h9/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-white transition-colors">
+                                <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-brand-orange border border-white/5">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </span>
+                                <span>Facebook Page</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Copyright information -->
+                <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+                    <p>&copy; 2026 Barkada Kontra Bisyo - Malacampa National High School. All Rights Reserved.</p>
+                    <p class="mt-2 sm:mt-0 flex items-center gap-1">
+                        Sama-sama kontra bisyo.
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Email preparation helper modal -->
+    <div id="modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-brand-darkCard rounded-3xl p-6 sm:p-8 max-w-md w-full border border-white/10 shadow-2xl text-center transform scale-95 opacity-0 transition-all duration-300" id="modal-card">
+            <div class="w-16 h-16 bg-green-950/50 text-green-500 border border-green-500/30 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-envelope-circle-check"></i>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-white mb-2">Preparing Application...</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mb-6 leading-relaxed">
+                We are launching your native email client to submit your membership details directly to <strong>malacampanhs.bkb@gmail.com</strong>.
+            </p>
+            <button onclick="closeModal()" class="w-full py-3 bg-brand-darkred hover:bg-brand-orange text-white font-bold rounded-xl transition-colors">
+                Proceed
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Intro loading and screen transitions on window load
+        window.onload = function() {
+            const progressBar = document.getElementById('progress-bar');
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            progressBar.style.width = "100%";
+            
+            setTimeout(() => {
+                splashScreen.classList.add('opacity-0');
+                document.body.style.overflow = "auto";
+                
+                setTimeout(() => {
+                    splashScreen.classList.add('hidden');
+                    mainContent.classList.remove('opacity-0');
+                }, 1000);
+            }, 2500);
+        }
+
+        // Mobile responsive hamburger menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form registration to compose the email format automatically
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('fullname').value;
+            const grade = document.getElementById('gradelevel').value;
+            const email = document.getElementById('email').value;
+            const contact = document.getElementById('contact').value;
+            const advocacy = document.getElementById('advocacy_statement').value;
+
+            const subject = encodeURIComponent(`BKB Kabataan Kontra Bisyo Membership Drive - ${name}`);
+            const body = encodeURIComponent(
+                `KABATAAN KONTRA BISYO (KKB) MEMBERSHIP REGISTRATION\n` +
+                `Barkada Kontra Bisyo - Malacampa National High School\n` +
+                `Tagline: #SamaSamaKontraBisyo\n` +
+                `--------------------------------------------------\n` +
+                `Full Name: ${name}\n` +
+                `Grade & Section: ${grade}\n` +
+                `Email Address: ${email}\n` +
+                `Contact Number: ${contact}\n\n` +
+                `Why do you want to join Barkada Kontra Bisyo?\n` +
+                `"${advocacy}"\n\n` +
+                `--------------------------------------------------\n` +
+                `This application pledge is submitted in accordance with the #SamaSamaKontraBisyo drive.`
+            );
+
+            const mailtoUrl = `mailto:malacampanhs.bkb@gmail.com?to=malacampanhs.bkb@gmail.com&subject=${subject}&body=${body}`;
+
+            openModal();
+
+            setTimeout(() => {
+                window.location.href = mailtoUrl;
+            }, 1200);
+        }
+
+        // Custom alert modals implementation
+        function openModal() {
+            const modal = document.getElementById('modal');
+            const modalCard = document.getElementById('modal-card');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalCard.classList.remove('scale-95', 'opacity-0');
+                modalCard.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const modalCard = document.getElementById('modal-card');
+            modalCard.classList.add('scale-95', 'opacity-0');
+            modalCard.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
